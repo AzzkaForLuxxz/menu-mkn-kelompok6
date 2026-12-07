@@ -2,7 +2,7 @@ name: Build EXE C++
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
 
 jobs:
   build:
@@ -10,13 +10,19 @@ jobs:
 
     steps:
     - name: Ambil kode dari repo
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
+
+    - name: Setup MinGW C++
+      uses: egor-tensin/setup-mingw@v2
+      with:
+        platform: x64
 
     - name: Compile C++ ke EXE
-      run: g++ -static kasir.cpp -o kasir.exe
+      shell: cmd
+      run: g++ -static *.cpp -o kasir.exe
 
     - name: Upload hasil exe
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v5
       with:
         name: kasir-cpp-windows
         path: kasir.exe
