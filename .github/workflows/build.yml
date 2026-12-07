@@ -19,7 +19,7 @@ jobs:
 
     - name: Compile C++ ke EXE
       shell: cmd
-      run: g++ menu.cpp -o kasir.exe
+      run: g++ makanan.cpp -o kasir.exe
 
     - name: Upload hasil exe
       uses: actions/upload-artifact@v5
